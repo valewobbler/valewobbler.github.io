@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale Wobbler — Ručno izrađene varalice</title>
+<style>
+:root{--bg:#121815;--panel:#1d2821;--text:#edf2eb;--muted:#aab7aa;--accent:#d98b25;--line:#39483d;--card:#151e18}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}
+.wrap{max-width:1300px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.hero{text-align:center;padding:30px 10px;margin:-20px -20px 20px;background:linear-gradient(135deg,#17251c,#304332);border-bottom:2px solid var(--accent);border-radius:14px 14px 0 0}
+h1{margin:0;color:white;letter-spacing:2px;font-size:clamp(26px,5vw,38px)}.intro{font-size:14px;color:#c2cec2;margin-top:7px}
+button{border:0;border-radius:7px;padding:10px 14px;cursor:pointer;font-weight:bold;font-family:inherit}button:hover{opacity:.9}button:disabled{opacity:.5;cursor:not-allowed}
+.primary,.active{background:var(--accent)!important;color:#171b16!important}.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 22px}.tab{background:#26352b;color:#dce7dc;border:1px solid #405044}
+.gallery-link{display:inline-flex;align-items:center;text-decoration:none;border-radius:7px;padding:10px 14px;font-weight:bold}.gallery-link:hover{border-color:var(--accent);color:white}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}.product{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column}.product:hover{border-color:var(--accent)}
+.photo{height:175px;background:#111713;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted)}.photo img{width:100%;height:100%;object-fit:contain}.thumbs{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.thumb{width:50px;height:45px;padding:0;background:#111713;border:2px solid transparent}.thumb.selected{border-color:var(--accent)}.thumb img{width:100%;height:100%;object-fit:contain}
+h3{margin:12px 0 5px}.muted{color:var(--muted);font-size:13px}.price{font-weight:bold;margin:10px 0}.stock{font-size:12px;font-weight:bold;margin:5px 0 12px}.yes{color:#8ed39b}.no{color:#ff8e83}
+input,textarea{padding:10px;border:1px solid #536255;border-radius:6px;background:#111713;color:white;font:inherit;width:100%;margin:5px 0}.quantity{margin-top:auto}.basket{margin-top:30px;background:#1a241d;border:1px solid var(--line);border-radius:12px;padding:16px}.basket h3{color:var(--accent);margin:0 0 8px}.basket-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.basket-row button{background:#39483d;color:white;padding:5px 9px}.checkout{display:none;margin-top:16px;background:#202d24;border:1px solid #465849;border-radius:12px;padding:16px}.checkout.open{display:block}.checkout label{display:block;font-weight:bold;font-size:14px;margin:11px 0 5px}.checkout textarea{min-height:70px;resize:vertical}.checkout-items{background:#151e18;border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}.secondary{background:#39483d;color:white}.notice{color:#e8b86e;font-size:14px;margin-top:10px}.foot{text-align:center;color:var(--muted);font-size:12px;margin:25px 0 5px}.foot a{color:var(--accent)}
+@media(max-width:600px){body{padding:8px}.wrap{padding:12px}.hero{margin:-12px -12px 16px}.basket-row{flex-wrap:wrap}}
+.hero{position:relative}.languages{display:flex;gap:6px;justify-content:flex-end;margin:-17px 0 6px}.languages button{background:#26352b;color:white;border:1px solid #647365;padding:7px 11px}.languages button[aria-pressed="true"]{background:var(--accent);color:#171b16;border-color:var(--accent)}@media(max-width:600px){.languages{margin:-10px 0 12px}}
+.cart-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;background:#254a30;color:#fff;border:2px solid #8ed39b;border-radius:12px;padding:15px 22px;box-shadow:0 8px 30px #0009;font-weight:bold;text-align:center;max-width:calc(100vw - 30px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none}.cart-toast.show{opacity:1;visibility:visible}@media(max-width:600px){.cart-toast{bottom:12px;width:calc(100vw - 24px)}}
+.qty-control{display:flex;align-items:stretch;gap:7px;margin:6px 0 12px}.qty-control input{width:75px;text-align:center;margin:0;appearance:textfield;-moz-appearance:textfield}.qty-control input::-webkit-inner-spin-button,.qty-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.qty-arrows{display:flex;flex-direction:column;gap:3px}.qty-arrows button{padding:0 13px;min-height:23px;background:#39483d;color:#fff;border:1px solid #657768;font-size:14px}.qty-arrows button:disabled{opacity:.35}.qty-control input:focus{outline:2px solid #d98b25}
+/* VALE WOBBLER — responsive mobile/tablet layout */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+.wrap,.hero,.products,.product,.basket{min-width:0}
+button,a,input{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e8b86e;outline-offset:2px}
+.product h3,.product .muted,.basket-row span{overflow-wrap:anywhere}
+.photo{width:100%;height:auto;aspect-ratio:4/3}
+.photo img{max-width:100%;max-height:100%;object-fit:contain}
+.products{grid-template-columns:repeat(4,minmax(0,1fr))}
+.product .primary{min-height:44px;width:100%}
+.qty-control input{min-height:48px;font-size:18px}
+.qty-arrows button{min-height:25px;min-width:48px}
+#checkoutButton{min-height:48px}
+@media(min-width:701px) and (max-width:1100px){
+ body{padding:14px}.wrap{padding:18px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .photo{aspect-ratio:16/10}
+ .tabs{gap:8px}.tab,.gallery-link{min-height:44px}
+}
+@media(max-width:700px){
+ body{padding:0;font-size:15px}
+ .wrap{border:0;border-radius:0;padding:12px;max-width:100%}
+ .hero{margin:-12px -12px 14px;border-radius:0;padding:16px 12px 20px}
+ .languages{margin:0 0 14px;justify-content:center;gap:10px}
+ .languages button{min-width:86px;min-height:44px;font-size:15px}
+ h1{font-size:clamp(26px,8vw,36px);line-height:1.15;letter-spacing:1px}
+ .intro{font-size:14px;max-width:320px;margin:10px auto 14px}
+ #cartJump{display:block;width:100%;max-width:350px;margin:0 auto;min-height:48px;white-space:normal;overflow-wrap:anywhere}
+ .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+ .tab,.gallery-link{display:flex;justify-content:center;align-items:center;min-height:46px;width:100%;padding:9px 7px;text-align:center;font-size:12px;line-height:1.3;white-space:normal}
+ .gallery-link{grid-column:1/-1}
+ .products{grid-template-columns:minmax(0,1fr);gap:14px}
+ .product{padding:14px}
+ .photo{aspect-ratio:4/3;max-height:330px}
+ .product h3{font-size:19px;margin-top:12px}
+ .price{font-size:17px}
+ .qty-control{gap:10px}
+ .qty-control input{width:86px}
+ .qty-arrows button{min-height:28px}
+ .basket{margin-top:22px;padding:14px}
+ .basket-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+ .basket-row span{grid-column:1/-1}
+ .basket-row button{min-height:42px;padding:8px 12px}
+ #checkoutButton{width:100%;white-space:normal}
+ .foot{line-height:1.8}
+}
+@media(max-width:360px){
+ .wrap{padding:9px}.hero{margin:-9px -9px 12px}
+ .tab,.gallery-link{font-size:11px;padding:8px 5px}
+ .product{padding:11px}
+}
+
+/* Persistent cart */
+.shop-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.catalog-column{min-width:0}
+html,body{overflow-x:clip}
+.basket{position:sticky;top:16px;margin-top:0;max-height:calc(100vh - 32px);display:flex;flex-direction:column}
+#basketItems{overflow-y:auto;min-height:0}
+#checkoutButton{flex-shrink:0;width:100%}
+@media(min-width:1101px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+ .shop-layout{display:block}
+ .basket{position:static;max-height:none;margin-top:22px;scroll-margin-bottom:90px}
+ #basketItems{overflow:visible}
+ #cartJump{position:fixed;z-index:1000;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:480px;margin:0;min-height:48px;box-shadow:0 4px 18px #0009}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .cart-toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Portrait phone layout, including wide mobile iframe viewports */
+@media (orientation:portrait) and (max-width:1100px) and (pointer:coarse), (orientation:portrait) and (max-width:700px){
+ body{padding:0 0 84px;font-size:23px}
+ .wrap{padding:12px;border:0;border-radius:0}
+ .hero{margin:-12px -12px 14px;padding:16px 12px 20px;border-radius:0}
+ .shop-layout{display:block}
+ .products{grid-template-columns:minmax(0,1fr);gap:14px}
+ .photo{aspect-ratio:4/3;max-height:360px}
+ .product h3{font-size:20px}.product .muted{font-size:15px}.price{font-size:24px}.stock{font-size:14px}
+ .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery-link{grid-column:1/-1}
+ .tab,.gallery-link,.product .primary{min-height:46px;font-size:15px}
+ .basket{position:static;max-height:none;margin-top:22px;scroll-margin-bottom:90px}
+ #basketItems{overflow:visible}
+ #cartJump{position:fixed;z-index:1000;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:480px;margin:0;min-height:48px;font-size:23px;box-shadow:0 4px 18px #0009}
+ .cart-toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+
+@media (orientation:portrait) and (max-width:1100px) and (pointer:coarse), (orientation:portrait) and (max-width:700px){
+ body{font-size:24px;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+ .intro,.product .muted{font-size:26px;line-height:1.45;color:#edf2eb}
+ .product h3,.basket h3{font-size:30px}
+ .price{font-size:28px}.stock{font-size:23px}
+ .tab,.gallery-link,.languages button,.product .primary,#checkoutButton{font-size:22px;min-height:56px}
+ .qty-control input{font-size:22px;min-height:56px}
+ .qty-arrows button{min-height:44px;font-size:20px}
+ .basket-row,#basketItems{font-size:24px}
+ .basket-row button{font-size:20px;min-height:44px}
+ #cartJump{width:100%;max-width:none;bottom:0;border-radius:0;min-height:64px;padding:12px 8px calc(12px + env(safe-area-inset-bottom,0px));font-size:24px}
+ .cart-toast{font-size:17px;bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+}
+
+</style>
+</head>
+<body>
+<div id="cartToast" class="cart-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="wrap">
+<header class="hero"><div class="languages" aria-label="Jezik / Language"><button type="button" id="langSr" aria-pressed="true">🇷🇸 SR</button><button type="button" id="langEn" aria-pressed="false">🇬🇧 EN</button></div><h1>VALE WOBBLER</h1><div class="intro">Ručno izrađene varalice sa strašću. Testirano na reci.</div><button class="primary" id="cartJump" type="button">🛒 VAŠA KORPA <span id="cartCount">0</span> · <span id="cartShort">0 RSD</span></button></header>
+<nav class="tabs" id="tabs"><button type="button" class="tab active" data-cat="ALL">SVI MODELI</button><button type="button" class="tab" data-cat="BUBE">BUBE</button><button type="button" class="tab" data-cat="INSEKTI">INSEKTI</button><button type="button" class="tab" data-cat="CRVI_LARVE">CRVI / LARVE</button><button type="button" class="tab" data-cat="RIBICE">RIBICE</button><button type="button" class="tab" data-cat="OSTALE">OSTALE VARALICE</button><a class="tab gallery-link" href="https://script.google.com/macros/s/AKfycbxRU4q_8Neyv26SMEwL7ChbYDD4VexjKx91Pg9A43JaUQY8FZGBuOkiRrH8L3FDEspo/exec?page=gallery-test" target="_blank" rel="noopener">📷 GALERIJA ULOVA</a></nav>
+<div class="shop-layout"><div class="catalog-column"><div id="catalogMessage" class="muted" role="status">Učitavanje kataloga...</div><main class="products" id="products"></main></div>
+<section class="basket" id="basket"><h3>🛒 VAŠA KORPA</h3><div id="basketItems" class="muted">Korpa je trenutno prazna.</div><div id="basketTotal" class="price">Ukupno: 0 RSD</div><button id="checkoutButton" class="primary" type="button">NASTAVI KA PORUDŽBINI</button>
+</section></div>
+<div class="foot">© 2026 Vale Wobbler · Ručni rad</div>
+</div>
+<script>
+(function(){
+'use strict';
+// IMPORTANT: replace this URL with the latest /exec URL after publishing the matching Code.gs.
+var CATALOG_URL='https://script.google.com/macros/s/AKfycbxRU4q_8Neyv26SMEwL7ChbYDD4VexjKx91Pg9A43JaUQY8FZGBuOkiRrH8L3FDEspo/exec';
+var products=[],cart=Object.create(null),filter='ALL',loaded=false,lang='sr';
+var words={
+ sr:{intro:'Ručno izrađene varalice sa strašću. Testirano na reci.',cart:'🛒 VAŠA KORPA',all:'SVI MODELI',bugs:'BUBE',insects:'INSEKTI',worms:'CRVI / LARVE',fish:'RIBICE',other:'OSTALE VARALICE',gallery:'📷 GALERIJA ULOVA',loading:'Učitavanje kataloga...',emptyCat:'Nema proizvoda u ovoj kategoriji.',noPhoto:'Nema slike',photoError:'Fotografija nije dostupna',photo:'Fotografija ',handmade:'Ručno izrađena varalica',stock:'● NA STANJU — ',pcs:' kom.',sold:'● RASPRODATO',quantity:'Količina:',add:'DODAJ U KORPU',added:'✓ Dodato u korpu: ',badQty:'Unesi ispravnu količinu.',notEnough:'Nema dovoljno komada na stanju.',empty:'Korpa je trenutno prazna.',remove:'UKLONI',total:'Ukupno: ',continue:'NASTAVI KA PORUDŽBINI',footer:'Ručni rad',admin:'⚙️ ADMIN PANEL',loadError:'Greška pri učitavanju kataloga. ',timeout:'Katalog nije odgovorio. Proveri da li je Web App objavljen i dostupan svima.',badData:'Katalog je odgovorio, ali podaci nisu u očekivanom obliku.',connection:'Nije moguće otvoriti adresu kataloga.',noPrice:'Cena na upit',eurMissing:'Cena u EUR nije uneta za: '},
+ en:{intro:'Handmade fishing lures with passion. River tested.',cart:'🛒 YOUR CART',all:'ALL MODELS',bugs:'BUGS',insects:'INSECTS',worms:'WORMS / LARVAE',fish:'FISH LURES',other:'OTHER LURES',gallery:'📷 CATCH GALLERY',loading:'Loading catalog...',emptyCat:'No products in this category.',noPhoto:'No image',photoError:'Image unavailable',photo:'Photo ',handmade:'Handmade fishing lure',stock:'● IN STOCK — ',pcs:' pcs',sold:'● SOLD OUT',quantity:'Quantity:',add:'ADD TO CART',added:'✓ Added to cart: ',badQty:'Enter a valid quantity.',notEnough:'Not enough items in stock.',empty:'Your cart is empty.',remove:'REMOVE',total:'Total: ',continue:'PROCEED TO CHECKOUT',footer:'Handmade',admin:'⚙️ ADMIN PANEL',loadError:'Could not load catalog. ',timeout:'Catalog did not respond. Check that the Web App is published and public.',badData:'Unexpected catalog data.',connection:'Could not connect to catalog.',noPrice:'Price on request',eurMissing:'EUR price is missing for: '}
+};
+function $(id){return document.getElementById(id)}
+function t(k){return words[lang][k]}
+function num(p){var v=lang==='en'?p['Cena EUR']:p.Cena;if(v===''||v===null||v===undefined)return NaN;return Number(v)}
+function price(n){if(!Number.isFinite(n))return t('noPrice');return lang==='en'?new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n):new Intl.NumberFormat('sr-RS').format(n)+' RSD'}
+function category(s){s=String(s||'').toUpperCase().trim();if(s==='BUBE'||s.indexOf('KRILATIC')>=0)return 'BUBE';if(s.indexOf('INSEKT')>=0)return 'INSEKTI';if(s.indexOf('CRV')>=0||s.indexOf('LARV')>=0)return 'CRVI_LARVE';if(s.indexOf('RIB')>=0)return 'RIBICE';if(s.indexOf('OSTAL')>=0)return 'OSTALE';return s}
+function images(p){return [String(p['Glavna fotografija']||'').trim()].concat(String(p['Dodatne fotografije']||'').split(',').map(function(s){return s.trim()})).filter(Boolean)}
+function imageUrl(url){url=String(url||'').trim();var m=url.match(/[?&]id=([^&#]+)/);if(!m)m=url.match(/\/file\/d\/([^/]+)/);if(m)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(m[1])+'&sz=w800';return /^https:\/\//i.test(url)?url:''}
+function make(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function name(p){return String(lang==='en'?(p['Naziv EN']||p.Naziv):p.Naziv||p.ID)}
+function desc(p){return String(lang==='en'?(p['Opis EN']||t('handmade')):(p.Opis||t('handmade')))}
+function refreshStatic(){document.documentElement.lang=lang;document.title='Vale Wobbler — '+(lang==='en'?'Handmade Fishing Lures':'Ručno izrađene varalice');$('langSr').setAttribute('aria-pressed',String(lang==='sr'));$('langEn').setAttribute('aria-pressed',String(lang==='en'));document.querySelector('.intro').textContent=t('intro');$('cartJump').firstChild.textContent=t('cart')+' ';var ids=['all','bugs','insects','worms','fish','other'];document.querySelectorAll('button[data-cat]').forEach(function(b,i){b.textContent=t(ids[i])});document.querySelector('.gallery-link').textContent=t('gallery');document.querySelector('.basket h3').textContent=t('cart');$('checkoutButton').textContent=t('continue');document.querySelector('.foot').firstChild.textContent='© 2026 Vale Wobbler · '+t('footer');if(!loaded)$('catalogMessage').textContent=t('loading')}
+function loadCatalog(){
+ $('catalogMessage').textContent=t('loading');
+ var callback='valeCatalog_'+Date.now();var script=document.createElement('script');var finished=false;
+ var timer=setTimeout(function(){fail(t('timeout'))},15000);
+ function cleanup(){clearTimeout(timer);try{delete window[callback]}catch(e){window[callback]=undefined}if(script.parentNode)script.parentNode.removeChild(script)}
+ function fail(msg){if(finished)return;finished=true;cleanup();$('catalogMessage').textContent=t('loadError')+msg}
+ window[callback]=function(data){if(finished)return;finished=true;cleanup();if(!Array.isArray(data)){$('catalogMessage').textContent=t('badData');return}products=data;loaded=true;$('catalogMessage').textContent='';renderProducts();renderCart()};
+ script.onerror=function(){fail(t('connection'))};
+ script.src=CATALOG_URL+'?callback='+encodeURIComponent(callback)+'&t='+Date.now();document.head.appendChild(script);
+}
+var toastTimer;function showCartToast(productName,quantity){var el=$('cartToast');el.textContent=t('added')+productName+' × '+quantity;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show')},3000)}
+function renderProducts(){var area=$('products');area.replaceChildren();var visible=products.filter(function(p){return filter==='ALL'||category(p.Kategorija)===filter});if(!visible.length){$('catalogMessage').textContent=loaded?t('emptyCat'):t('loading');return}$('catalogMessage').textContent='';visible.forEach(function(p){var id=String(p.ID||'');var stock=Math.max(0,Number(p.Količina)||0);var available=stock>0&&Number.isFinite(num(p))&&num(p)>0;var card=make('article','product');var pics=images(p);var photo=make('div','photo');var current=make('img');if(pics.length){current.src=imageUrl(pics[0]);current.alt=name(p);current.loading='lazy';current.onerror=function(){photo.textContent=t('photoError')};photo.appendChild(current)}else photo.textContent=t('noPhoto');card.appendChild(photo);if(pics.length>1){var thumbs=make('div','thumbs');pics.forEach(function(u,i){var b=make('button','thumb'+(i===0?' selected':''));b.type='button';var im=make('img');im.src=imageUrl(u);im.alt=t('photo')+(i+1);im.loading='lazy';b.appendChild(im);b.onclick=function(){current.src=imageUrl(u);thumbs.querySelectorAll('button').forEach(function(x){x.classList.remove('selected')});b.classList.add('selected')};thumbs.appendChild(b)});card.appendChild(thumbs)}card.appendChild(make('h3','',name(p)));card.appendChild(make('div','muted',desc(p)));card.appendChild(make('div','price',price(num(p))));card.appendChild(make('div','stock '+(stock>0?'yes':'no'),stock>0?t('stock')+stock+t('pcs'):t('sold')));var qtyWrap=make('label','quantity',t('quantity'));var control=make('div','qty-control');var qty=make('input');qty.type='number';qty.min='0';qty.max=String(stock);qty.step='1';qty.value='0';qty.disabled=!available;qty.setAttribute('aria-label',t('quantity'));var arrows=make('div','qty-arrows');var up=make('button','', '▲');var down=make('button','', '▼');up.type=down.type='button';up.setAttribute('aria-label',lang==='en'?'Increase quantity':'Povećaj količinu');down.setAttribute('aria-label',lang==='en'?'Decrease quantity':'Smanji količinu');function remaining(){return Math.max(0,stock-(cart[id]||0))}function normalize(){var n=Number(qty.value);if(!Number.isFinite(n))n=0;n=Math.max(0,Math.min(remaining(),Math.floor(n)));qty.value=String(n);updateArrows();return n}function updateArrows(){var n=Number(qty.value)||0;up.disabled=!available||n>=remaining();down.disabled=!available||n<=0}up.onclick=function(){qty.value=String(Math.min(remaining(),(Number(qty.value)||0)+1));updateArrows()};down.onclick=function(){qty.value=String(Math.max(0,(Number(qty.value)||0)-1));updateArrows()};qty.onchange=normalize;arrows.appendChild(up);arrows.appendChild(down);control.appendChild(qty);control.appendChild(arrows);qtyWrap.appendChild(control);card.appendChild(qtyWrap);var add=make('button','primary',t('add'));add.type='button';add.disabled=!available;add.onclick=function(){var n=normalize();if(n===0){if(remaining()===0){alert(t('notEnough'))}else{qty.value='1';updateArrows()}return}cart[id]=(cart[id]||0)+n;qty.value='0';updateArrows();renderCart();showCartToast(name(p),n);renderProducts()};updateArrows();card.appendChild(add);area.appendChild(card)})}
+function cartData(){var rows=[],total=0,count=0;Object.keys(cart).forEach(function(id){var p=products.find(function(x){return String(x.ID)===id});if(!p||cart[id]<=0)return;var qty=cart[id],unit=num(p),sum=qty*unit;rows.push({id:id,name:name(p),qty:qty,sum:sum,valid:Number.isFinite(unit)&&unit>0});if(Number.isFinite(sum))total+=sum;count+=qty});return {rows:rows,total:total,count:count}}
+function renderCart(){var data=cartData(),area=$('basketItems');area.replaceChildren();if(!data.rows.length){area.textContent=t('empty');area.className='muted'}else{area.className='';data.rows.forEach(function(r){var row=make('div','basket-row');row.appendChild(make('span','',r.name+' × '+r.qty+t('pcs')));row.appendChild(make('strong','',price(r.sum)));var remove=make('button','',t('remove'));remove.type='button';remove.onclick=function(){delete cart[r.id];renderCart();renderProducts()};row.appendChild(remove);area.appendChild(row)})}$('basketTotal').textContent=t('total')+price(data.total);$('cartCount').textContent=String(data.count);$('cartShort').textContent=price(data.total)}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-cat]');if(!b)return;filter=b.dataset.cat;$('tabs').querySelectorAll('button[data-cat]').forEach(function(x){x.classList.toggle('active',x===b)});renderProducts()});
+$('cartJump').onclick=function(){$('basket').scrollIntoView({behavior:'smooth'})};
+$('checkoutButton').onclick=function(){var rows=cartData().rows;if(!rows.length){alert(t('empty'));return}var invalid=rows.find(function(r){return !r.valid});if(invalid){alert(t('eurMissing')+invalid.name);return}var items=rows.map(function(r){return {id:r.id,qty:r.qty}});window.open(CATALOG_URL+'?page=checkout-test&lang='+lang+'&cart='+encodeURIComponent(JSON.stringify(items)), '_blank', 'noopener')};
+$('langSr').onclick=function(){lang='sr';refreshStatic();if(loaded){renderProducts();renderCart()}};
+$('langEn').onclick=function(){lang='en';refreshStatic();if(loaded){renderProducts();renderCart()}};
+refreshStatic();loadCatalog();
+})();
+</script>
+</body>
+</html>
